@@ -1,0 +1,181 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- MonCampus ISGE : application Windows Forms en VB.NET (.NET 9) -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>MonCampusISGE</RootNamespace>
+    <AssemblyName>MonCampusISGE</AssemblyName>
+    <StartupObject>MonCampusISGE.Programme</StartupObject>
+    <MyType>WindowsFormsWithCustomSubMain</MyType>
+    <ApplicationIcon>Ressources\moncampus.ico</ApplicationIcon>
+
+    <!-- Qualité du code imposée par le cahier des charges -->
+    <OptionStrict>On</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+
+    <!-- Informations affichées dans « À propos » et dans les propriétés du .exe -->
+    <Version>1.0.0</Version>
+    <Product>MonCampus ISGE</Product>
+    <Company>ISGE-BF</Company>
+    <Description>L'assistant numérique de l'étudiant de l'ISGE-BF</Description>
+    <Copyright>ISGE-BF 2026-2027</Copyright>
+    <NeutralLanguage>fr-FR</NeutralLanguage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Import Include="System.ComponentModel" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Seule bibliothèque externe autorisée (en plus de .NET) -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Le script de la base est copié à côté du .exe (« Copier si plus récent ») -->
+    <None Update="Donnees\schema.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- Copie de secours intégrée au .exe, au cas où le fichier serait absent du dossier publié -->
+    <EmbeddedResource Include="Donnees\schema.sql" LogicalName="schema.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Formulaires\FrmAPropos.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmAPropos.Designer.vb">
+      <DependentUpon>FrmAPropos.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmAccueil.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmAccueil.Designer.vb">
+      <DependentUpon>FrmAccueil.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmBaseCampus.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmBaseCampus.Designer.vb">
+      <DependentUpon>FrmBaseCampus.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmBudget.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmBudget.Designer.vb">
+      <DependentUpon>FrmBudget.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmConnexion.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmConnexion.Designer.vb">
+      <DependentUpon>FrmConnexion.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmContact.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmContact.Designer.vb">
+      <DependentUpon>FrmContact.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmContacts.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmContacts.Designer.vb">
+      <DependentUpon>FrmContacts.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmCours.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmCours.Designer.vb">
+      <DependentUpon>FrmCours.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmEmploiDuTemps.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmEmploiDuTemps.Designer.vb">
+      <DependentUpon>FrmEmploiDuTemps.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmInscription.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmInscription.Designer.vb">
+      <DependentUpon>FrmInscription.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmMatieres.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmMatieres.Designer.vb">
+      <DependentUpon>FrmMatieres.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmNotes.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmNotes.Designer.vb">
+      <DependentUpon>FrmNotes.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmOperation.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmOperation.Designer.vb">
+      <DependentUpon>FrmOperation.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmProfil.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmProfil.Designer.vb">
+      <DependentUpon>FrmProfil.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmRappel.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmRappel.Designer.vb">
+      <DependentUpon>FrmRappel.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmSimulateur.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmSimulateur.Designer.vb">
+      <DependentUpon>FrmSimulateur.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmSymboles.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmSymboles.Designer.vb">
+      <DependentUpon>FrmSymboles.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmTache.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmTache.Designer.vb">
+      <DependentUpon>FrmTache.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmTaches.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmTaches.Designer.vb">
+      <DependentUpon>FrmTaches.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Controles\SymboleAdinkra.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controles\BandeauKente.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controles\CarteIndicateur.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controles\GraphiqueBarres.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controles\GraphiqueAnneau.vb">
+      <SubType>Component</SubType>
+    </Compile>
+  </ItemGroup>
+
+</Project>

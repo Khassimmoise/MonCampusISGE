@@ -1,0 +1,16 @@
+# Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+[Dd]ebug/
+[Rr]elease/
+*.log
+
+# Bases de travail (la base de démonstration à rendre est dans Demo/)
+*.db-journal
+*.db-wal
+*.db-shm
