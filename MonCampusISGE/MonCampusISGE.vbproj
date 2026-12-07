@@ -1,9 +1,14 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- MonCampus ISGE : application Windows Forms en VB.NET (.NET 9) -->
+  <!-- MonCampus ISGE : application Windows Forms en VB.NET (.NET 11, Visual Studio 2026).
+       Si votre Visual Studio n'a pas encore le SDK .NET 11 : remplacez net11.0-windows par net10.0-windows
+       (et la version du paquet Sqlite par 10.0.*) ; tout le code fonctionne de la même façon. -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net9.0-windows</TargetFramework>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <!-- Le Concepteur de Visual Studio 2026 travaille à 100 % : les fenêtres gardent leurs proportions -->
+    <ForceDesignerDpiUnaware>true</ForceDesignerDpiUnaware>
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>MonCampusISGE</RootNamespace>
     <AssemblyName>MonCampusISGE</AssemblyName>
@@ -18,7 +23,7 @@
     <OptionCompare>Binary</OptionCompare>
 
     <!-- Informations affichées dans « À propos » et dans les propriétés du .exe -->
-    <Version>1.0.0</Version>
+    <Version>2.0.0</Version>
     <Product>MonCampus ISGE</Product>
     <Company>ISGE-BF</Company>
     <Description>L'assistant numérique de l'étudiant de l'ISGE-BF</Description>
@@ -34,7 +39,7 @@
 
   <ItemGroup>
     <!-- Seule bibliothèque externe autorisée (en plus de .NET) -->
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.*" />
   </ItemGroup>
 
   <ItemGroup>
@@ -58,6 +63,12 @@
     </Compile>
     <Compile Update="Formulaires\FrmAccueil.Designer.vb">
       <DependentUpon>FrmAccueil.vb</DependentUpon>
+    </Compile>
+    <Compile Update="Formulaires\FrmAssistant.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulaires\FrmAssistant.Designer.vb">
+      <DependentUpon>FrmAssistant.vb</DependentUpon>
     </Compile>
     <Compile Update="Formulaires\FrmBaseCampus.vb">
       <SubType>Form</SubType>
@@ -174,6 +185,15 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Update="Controles\GraphiqueAnneau.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controles\ZoneNumerique.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controles\FilDiscussion.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controles\CarteConseil.vb">
       <SubType>Component</SubType>
     </Compile>
   </ItemGroup>
