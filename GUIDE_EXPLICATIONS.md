@@ -1,4 +1,4 @@
-# Guide pour expliquer le code (préparation de la soutenance)
+﻿# Guide pour expliquer le code (préparation de la soutenance)
 
 Le cahier des charges est clair : **une partie du code que le binôme ne sait pas expliquer n'est pas comptée**.
 Lisez ce guide à deux, ouvrez chaque fichier cité et refaites chaque modification « en direct » au moins une fois.
@@ -73,7 +73,45 @@ et un message poli s'affiche (`Journal.Signaler`). Les accès à la base et aux 
 | Ajouter une filière | `Referentiels.vb` | ajouter au tableau `FILIERES` |
 | Timer de rappel toutes les 10 min | Concepteur de `FrmAccueil`, `tmrRappel.Interval` | `600000` |
 
-## 4. Les symboles Adinkra (originalité)
+## 4. Nouveautés 2.0 : questions probables du jury
+
+**« Comment empêchez-vous de taper des lettres dans le montant ? »**
+`Controles/ZoneNumerique.vb` HÉRITE de `TextBox`. On redéfinit (`Overrides`) `OnKeyPress` : si le caractère n'est pas
+un chiffre (ou une virgule autorisée), `e.Handled = True` refuse la touche — exactement l'application 5.1 du cours, mais
+réutilisable. Le collage (Ctrl+V) n'est pas une frappe : on l'intercepte dans `WndProc` (message Windows `WM_PASTE` = &H302)
+et on ne garde que les chiffres. `TexteAcceptable` simule le texte final pour refuser un nombre trop grand (21 sur 20).
+
+**« Pourquoi les fenêtres s'ouvrent-elles à cette taille ? »**
+Grâce à l'héritage, une seule méthode (`FrmBaseCampus.AdapterALEcran`, appelée dans `OnLoad`) règle toutes les fenêtres :
+taille dessinée si elle tient dans 85 % de l'écran, sinon 85 % avec des barres de défilement. Les fenêtres de saisie passent
+de `FixedDialog` à `Sizable` ; `AncrerAutomatiquement` règle la propriété `Anchor` (chapitre 6) : zone de texte
+gauche + droite (elle s'élargit), boutons du bas Bottom + Right (ils suivent le coin). F11 : `ProcessCmdKey`.
+
+**« Votre IA, c'est quoi exactement ? Elle va sur internet ? »**
+Non. Par défaut, c'est `AssistantLocal` : un programme à règles. 1) `TexteIA.Normaliser` met la phrase en minuscules sans
+accents ; 2) on cherche l'intention par mots-clés (« moyenne », « rendre », « dépensé »…) ; 3) on reconnaît la matière ou le
+contact avec la **distance de Levenshtein** (nombre de lettres à changer : « electronqiue » → « electronique » = 2) ;
+4) on répond avec les fonctions déjà écrites (`CalculNotes.SimulerObjectif`, `BudgetService`…). Les conseils de l'accueil
+viennent de `Conseiller.Analyser` (règles d'expert : retard → urgent, moyenne < 10 → note à viser, dépenses > budget…).
+Le moteur optionnel `AssistantOllama` envoie la question et un résumé des données à un modèle installé **sur le PC**
+(`localhost`) ; toute autre adresse est refusée (`Uri.IsLoopback`).
+
+**« Où est le polymorphisme dans l'IA ? »**
+`FrmAssistant` ne manipule qu'un `IAssistantIA` et appelle `RepondreAsync`. `Preferences.CreerAssistant()` renvoie un
+`AssistantLocal` ou un `AssistantOllama` selon le choix de l'utilisateur : même appel, comportements différents.
+
+**« Comment est fait le plan de révision ? »**
+`Conseiller.PlanRevision` : priorité = coefficient × (12 − moyenne + 1), × 1,6 si un examen approche ; on répartit 8 séances
+d'une heure proportionnellement, dans les créneaux SANS cours (`CreneauxLibres`), 2 par jour au plus, pause déjeuner respectée.
+
+| Modification en direct possible | Où | Quoi |
+|---|---|---|
+| Ouvrir les fenêtres à 70 % de l'écran | `FrmBaseCampus.AdapterALEcran` | remplacer `0.85` par `0.7` |
+| Autoriser 1 seule décimale pour les notes | Concepteur de `FrmNotes`, `txtValeur` | propriété `Decimales = 1` |
+| 10 h de révision par semaine | `AssistantLocal.PlanDeRevision` | `Conseiller.PlanRevision(ctx, 10)` |
+| Nouveau mot-clé pour le budget (ex. « dépenses ») | `AssistantLocal.Repondre` | ajouter le mot dans `ContientUn(q, "budget", …)` |
+
+## 5. Les symboles Adinkra (originalité)
 
 `Services/SymbolesAkan.vb` dessine chaque symbole avec GDI+ dans un carré de 100 × 100 que l'on agrandit
 (`TranslateTransform` + `ScaleTransform`). Le motif Kente (`DessinerKente`) est une boucle `For … Step 28`
