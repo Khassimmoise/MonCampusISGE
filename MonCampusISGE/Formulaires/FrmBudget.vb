@@ -86,9 +86,9 @@ Public Class FrmBudget
         graDepenses.DefinirDonnees(parCategorie.Select(Function(kv) New ElementGraphique(kv.Key, CDbl(kv.Value))))
 
         ' Bonus F5.7 : projection et comparaison
-        Dim projection = BudgetService.Projection(bilan.Depenses, MoisAffiche, Date.Today)
+        Dim projection = BudgetService.Projection(operations, MoisAffiche, Date.Today)
         lblProjection.Text = If(projection.MoyenneJour > 0,
-            $"Dépense moyenne : {projection.MoyenneJour:N0} FCFA/jour{Environment.NewLine}Projection fin de mois : {projection.FinDeMois:N0} FCFA",
+            $"Dépense moyenne (hors loyer) : {projection.MoyenneJour:N0} FCFA/jour{Environment.NewLine}Projection fin de mois : {projection.FinDeMois:N0} FCFA",
             "")
         Dim moisPrecedent As Date = MoisAffiche.AddMonths(-1)
         Dim depensesPrecedentes As Decimal = OperationRepository.ListerParMois(moisPrecedent.Year, moisPrecedent.Month).
@@ -125,7 +125,10 @@ Public Class FrmBudget
             ' Date proposée : aujourd'hui pour le mois en cours, sinon le dernier jour du mois affiché
             Dim finDuMois As Date = MoisAffiche.AddMonths(1).AddDays(-1)
             f.DateInitiale = If(finDuMois < Date.Today, finDuMois, Date.Today)
-            If f.ShowDialog(Me) = DialogResult.OK Then ChargerMois()
+            If f.ShowDialog(Me) = DialogResult.OK Then
+                ChargerMois()
+                Notification.Afficher(Me, If(op Is Nothing, "Opération ajoutée.", "Opération modifiée."))
+            End If
         End Using
     End Sub
 
@@ -155,6 +158,7 @@ Public Class FrmBudget
         Try
             OperationRepository.Supprimer(op.Id)
             ChargerMois()
+            Notification.Afficher(Me, "Opération supprimée.", TypeNotification.Info)
         Catch ex As Exception
             Journal.Signaler(ex, "L'opération n'a pas pu être supprimée.")
         End Try
@@ -171,7 +175,7 @@ Public Class FrmBudget
         Try
             ExportCsv.Exporter(dlgExporter.FileName, "Date;Sens;Catégorie;Libellé;Montant (FCFA)",
                                operations.OrderBy(Function(o) o.DateOp).Cast(Of IExportableCsv)())
-            MessageBox.Show($"{operations.Count} opération(s) exportée(s).", "Export CSV", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Notification.Afficher(Me, $"{operations.Count} opération(s) exportée(s) vers {IO.Path.GetFileName(dlgExporter.FileName)}.")
         Catch ex As IO.IOException
             Journal.Signaler(ex, "Le fichier n'a pas pu être écrit. Est-il ouvert dans Excel ? Fermez-le puis réessayez.")
         Catch ex As Exception

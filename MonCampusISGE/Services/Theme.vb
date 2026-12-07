@@ -116,9 +116,21 @@ Public Module Theme
             txt.BorderStyle = BorderStyle.FixedSingle
             txt.BackColor = If(txt.ReadOnly, Fond, FondCarte)
             txt.ForeColor = Texte
+            ' Longueur raisonnable pour les champs d'une ligne (nom, libellé…) : évite les saisies démesurées.
+            If Not txt.Multiline AndAlso txt.MaxLength = 32767 Then txt.MaxLength = 120
+            BrancherSurbrillance(ctrl)
         ElseIf TypeOf ctrl Is ComboBox OrElse TypeOf ctrl Is NumericUpDown OrElse TypeOf ctrl Is ListBox Then
             ctrl.BackColor = FondCarte
             ctrl.ForeColor = Texte
+            If TypeOf ctrl Is NumericUpDown Then
+                Dim nud = DirectCast(ctrl, NumericUpDown)
+                ' Chiffres seulement dès la frappe (voir Saisie.FiltrerNumericUpDown)
+                RemoveHandler nud.KeyPress, AddressOf Saisie.FiltrerNumericUpDown
+                AddHandler nud.KeyPress, AddressOf Saisie.FiltrerNumericUpDown
+                If nud.Maximum >= 10000D Then nud.ThousandsSeparator = True     ' 60 000 plutôt que 60000
+                nud.TextAlign = HorizontalAlignment.Right
+            End If
+            If Not TypeOf ctrl Is ListBox Then BrancherSurbrillance(ctrl)
         ElseIf TypeOf ctrl Is GroupBox Then
             ' Titre du cadre en vert (or en sombre) ; ses libellés reprennent la couleur du texte plus bas.
             ctrl.ForeColor = If(Sombre, Dore, VertFonce)
@@ -146,6 +158,34 @@ Public Module Theme
             lien.LinkColor = If(Sombre, Dore, Vert)
             lien.ActiveLinkColor = Rouge
         End If
+    End Sub
+
+    ' ------------------------------------------------------------------
+    '  Surbrillance du champ actif : l'utilisateur voit toujours où il tape
+    ' ------------------------------------------------------------------
+
+    Public ReadOnly Property FondChampActif As Color
+        Get
+            Return If(Sombre, Color.FromArgb(58, 52, 36), Color.FromArgb(255, 247, 222))
+        End Get
+    End Property
+
+    Private Sub BrancherSurbrillance(ctrl As Control)
+        RemoveHandler ctrl.Enter, AddressOf Champ_Enter
+        RemoveHandler ctrl.Leave, AddressOf Champ_Leave
+        AddHandler ctrl.Enter, AddressOf Champ_Enter
+        AddHandler ctrl.Leave, AddressOf Champ_Leave
+    End Sub
+
+    Private Sub Champ_Enter(sender As Object, e As EventArgs)
+        Dim ctrl = DirectCast(sender, Control)
+        If TypeOf ctrl Is TextBox AndAlso DirectCast(ctrl, TextBox).ReadOnly Then Return
+        ctrl.BackColor = FondChampActif
+    End Sub
+
+    Private Sub Champ_Leave(sender As Object, e As EventArgs)
+        Dim ctrl = DirectCast(sender, Control)
+        ctrl.BackColor = If(TypeOf ctrl Is TextBox AndAlso DirectCast(ctrl, TextBox).ReadOnly, Fond, FondCarte)
     End Sub
 
     Private Sub ColorerSousMenus(menu As ToolStripMenuItem)

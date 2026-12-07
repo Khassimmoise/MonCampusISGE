@@ -33,7 +33,7 @@ Partial Class FrmOperation
         Me.lblLibelle = New System.Windows.Forms.Label()
         Me.txtLibelle = New System.Windows.Forms.TextBox()
         Me.lblMontant = New System.Windows.Forms.Label()
-        Me.txtMontant = New System.Windows.Forms.TextBox()
+        Me.txtMontant = New MonCampusISGE.ZoneNumerique()
         Me.lblFcfa = New System.Windows.Forms.Label()
         Me.btnEnregistrer = New System.Windows.Forms.Button()
         Me.btnAnnuler = New System.Windows.Forms.Button()
@@ -114,6 +114,7 @@ Partial Class FrmOperation
         '
         Me.txtLibelle.Location = New System.Drawing.Point(160, 239)
         Me.txtLibelle.Size = New System.Drawing.Size(300, 25)
+        Me.txtLibelle.PlaceholderText = "ex. Taxi-moto vers l'ISGE"
         Me.txtLibelle.Name = "txtLibelle"
         Me.txtLibelle.TabIndex = 5
         '
@@ -128,6 +129,9 @@ Partial Class FrmOperation
         '
         Me.txtMontant.Location = New System.Drawing.Point(160, 277)
         Me.txtMontant.Size = New System.Drawing.Size(140, 25)
+        Me.txtMontant.GrouperMilliers = True
+        Me.txtMontant.Maximum = New Decimal(New Integer() {100000000, 0, 0, 0})
+        Me.txtMontant.PlaceholderText = "ex. 15 000"
         Me.txtMontant.Name = "txtMontant"
         Me.txtMontant.TabIndex = 6
         '
@@ -207,7 +211,7 @@ Partial Class FrmOperation
     Friend WithEvents lblLibelle As System.Windows.Forms.Label
     Friend WithEvents txtLibelle As System.Windows.Forms.TextBox
     Friend WithEvents lblMontant As System.Windows.Forms.Label
-    Friend WithEvents txtMontant As System.Windows.Forms.TextBox
+    Friend WithEvents txtMontant As MonCampusISGE.ZoneNumerique
     Friend WithEvents lblFcfa As System.Windows.Forms.Label
     Friend WithEvents btnEnregistrer As System.Windows.Forms.Button
     Friend WithEvents btnAnnuler As System.Windows.Forms.Button

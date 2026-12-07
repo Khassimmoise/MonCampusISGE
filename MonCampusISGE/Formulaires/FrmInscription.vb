@@ -18,6 +18,15 @@ Public Class FrmInscription
         cboNiveau.SelectedIndex = Array.IndexOf(Referentiels.NIVEAUX, "IC3")
     End Sub
 
+    ''' <summary>Filtrage dès la frappe : lettres pour les noms, pas d'espace dans l'identifiant.</summary>
+    Private Sub Noms_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtNom.KeyPress, txtPrenom.KeyPress
+        Saisie.LettresSeulement(sender, e)
+    End Sub
+
+    Private Sub txtIdentifiant_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtIdentifiant.KeyPress
+        Saisie.SansEspace(sender, e)
+    End Sub
+
     Private Function FormulaireValide() As Boolean
         errSaisie.Clear()
         Dim ok As Boolean = True

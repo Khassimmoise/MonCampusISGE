@@ -132,7 +132,10 @@ Public Class FrmTaches
     Private Sub OuvrirSaisie(t As Tache)
         Using f As New FrmTache()
             f.TacheAModifier = t
-            If f.ShowDialog(Me) = DialogResult.OK Then ChargerTaches()
+            If f.ShowDialog(Me) = DialogResult.OK Then
+                ChargerTaches()
+                Notification.Afficher(Me, If(t Is Nothing, "Tâche ajoutée.", "Tâche modifiée."))
+            End If
         End Using
     End Sub
 
@@ -161,6 +164,7 @@ Public Class FrmTaches
         Try
             TacheRepository.Supprimer(t.Id)
             ChargerTaches()
+            Notification.Afficher(Me, "Tâche supprimée.", TypeNotification.Info)
         Catch ex As Exception
             Journal.Signaler(ex, "La tâche n'a pas pu être supprimée.")
         End Try

@@ -47,6 +47,10 @@ Partial Class FrmAccueil
         Me.mnuNouvelleOperation = New System.Windows.Forms.ToolStripMenuItem()
         Me.mnuPromotion = New System.Windows.Forms.ToolStripMenuItem()
         Me.mnuContacts = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuIA = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuAssistant = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuConseilsIA = New System.Windows.Forms.ToolStripMenuItem()
+        Me.mnuPlanRevision = New System.Windows.Forms.ToolStripMenuItem()
         Me.mnuAide = New System.Windows.Forms.ToolStripMenuItem()
         Me.mnuSymboles = New System.Windows.Forms.ToolStripMenuItem()
         Me.mnuJournal = New System.Windows.Forms.ToolStripMenuItem()
@@ -58,6 +62,7 @@ Partial Class FrmAccueil
         Me.tsbTaches = New System.Windows.Forms.ToolStripButton()
         Me.tsbBudget = New System.Windows.Forms.ToolStripButton()
         Me.tsbContacts = New System.Windows.Forms.ToolStripButton()
+        Me.tsbAssistant = New System.Windows.Forms.ToolStripButton()
         Me.tsbSep1 = New System.Windows.Forms.ToolStripSeparator()
         Me.tsbActualiser = New System.Windows.Forms.ToolStripButton()
         Me.stsEtat = New System.Windows.Forms.StatusStrip()
@@ -67,6 +72,7 @@ Partial Class FrmAccueil
         Me.pnlContenu = New System.Windows.Forms.Panel()
         Me.lblSalutation = New System.Windows.Forms.Label()
         Me.lblSymboleDuJour = New System.Windows.Forms.Label()
+        Me.cnsConseil = New MonCampusISGE.CarteConseil()
         Me.crtMoyenne = New MonCampusISGE.CarteIndicateur()
         Me.crtProchainCours = New MonCampusISGE.CarteIndicateur()
         Me.crtARendre = New MonCampusISGE.CarteIndicateur()
@@ -91,7 +97,7 @@ Partial Class FrmAccueil
         '
         'mnuPrincipal
         '
-        Me.mnuPrincipal.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.mnuFichier, Me.mnuEtudes, Me.mnuOrganisation, Me.mnuBudget, Me.mnuPromotion, Me.mnuAide})
+        Me.mnuPrincipal.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.mnuFichier, Me.mnuEtudes, Me.mnuOrganisation, Me.mnuBudget, Me.mnuPromotion, Me.mnuIA, Me.mnuAide})
         Me.mnuPrincipal.Location = New System.Drawing.Point(0, 0)
         Me.mnuPrincipal.Size = New System.Drawing.Size(1200, 28)
         Me.mnuPrincipal.Dock = System.Windows.Forms.DockStyle.Top
@@ -221,6 +227,29 @@ Partial Class FrmAccueil
         Me.mnuContacts.Text = "&Annuaire de la promotion..."
         Me.mnuContacts.Name = "mnuContacts"
         '
+        'mnuIA
+        '
+        Me.mnuIA.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.mnuAssistant, Me.mnuConseilsIA, Me.mnuPlanRevision})
+        Me.mnuIA.Text = "Assistant &IA"
+        Me.mnuIA.Name = "mnuIA"
+        '
+        'mnuAssistant
+        '
+        Me.mnuAssistant.ShortcutKeys = CType((System.Windows.Forms.Keys.Control Or System.Windows.Forms.Keys.I), System.Windows.Forms.Keys)
+        Me.mnuAssistant.Text = "Discuter avec l'&assistant..."
+        Me.mnuAssistant.Name = "mnuAssistant"
+        '
+        'mnuConseilsIA
+        '
+        Me.mnuConseilsIA.Text = "Mes &conseils du jour"
+        Me.mnuConseilsIA.Name = "mnuConseilsIA"
+        '
+        'mnuPlanRevision
+        '
+        Me.mnuPlanRevision.ShortcutKeys = CType((System.Windows.Forms.Keys.Control Or System.Windows.Forms.Keys.R), System.Windows.Forms.Keys)
+        Me.mnuPlanRevision.Text = "Mon &plan de révision"
+        Me.mnuPlanRevision.Name = "mnuPlanRevision"
+        '
         'mnuAide
         '
         Me.mnuAide.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.mnuSymboles, Me.mnuJournal, Me.mnuSep4, Me.mnuAPropos})
@@ -248,7 +277,7 @@ Partial Class FrmAccueil
         '
         'tlsAcces
         '
-        Me.tlsAcces.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.tsbNotes, Me.tsbEmploiDuTemps, Me.tsbTaches, Me.tsbBudget, Me.tsbContacts, Me.tsbSep1, Me.tsbActualiser})
+        Me.tlsAcces.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.tsbNotes, Me.tsbEmploiDuTemps, Me.tsbTaches, Me.tsbBudget, Me.tsbContacts, Me.tsbAssistant, Me.tsbSep1, Me.tsbActualiser})
         Me.tlsAcces.Location = New System.Drawing.Point(0, 28)
         Me.tlsAcces.Size = New System.Drawing.Size(1200, 39)
         Me.tlsAcces.Dock = System.Windows.Forms.DockStyle.Top
@@ -286,6 +315,12 @@ Partial Class FrmAccueil
         Me.tsbContacts.Text = "Annuaire"
         Me.tsbContacts.ToolTipText = "Annuaire de la promotion"
         Me.tsbContacts.Name = "tsbContacts"
+        '
+        'tsbAssistant
+        '
+        Me.tsbAssistant.Text = "Assistant IA"
+        Me.tsbAssistant.ToolTipText = "Poser une question à l'assistant (Ctrl+I)"
+        Me.tsbAssistant.Name = "tsbAssistant"
         '
         'tsbSep1
         '
@@ -330,6 +365,7 @@ Partial Class FrmAccueil
         Me.pnlContenu.AutoScroll = True
         Me.pnlContenu.Controls.Add(Me.lblSalutation)
         Me.pnlContenu.Controls.Add(Me.lblSymboleDuJour)
+        Me.pnlContenu.Controls.Add(Me.cnsConseil)
         Me.pnlContenu.Controls.Add(Me.crtMoyenne)
         Me.pnlContenu.Controls.Add(Me.crtProchainCours)
         Me.pnlContenu.Controls.Add(Me.crtARendre)
@@ -358,6 +394,13 @@ Partial Class FrmAccueil
         Me.lblSymboleDuJour.ForeColor = System.Drawing.Color.Gray
         Me.lblSymboleDuJour.Font = New System.Drawing.Font("Segoe UI", 9!, System.Drawing.FontStyle.Italic)
         Me.lblSymboleDuJour.Name = "lblSymboleDuJour"
+        '
+        'cnsConseil
+        '
+        Me.cnsConseil.Location = New System.Drawing.Point(600, 8)
+        Me.cnsConseil.Size = New System.Drawing.Size(555, 64)
+        Me.cnsConseil.Name = "cnsConseil"
+        Me.cnsConseil.TabIndex = 1
         '
         'crtMoyenne
         '
@@ -502,6 +545,10 @@ Partial Class FrmAccueil
     Friend WithEvents mnuNouvelleOperation As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents mnuPromotion As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents mnuContacts As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents mnuIA As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents mnuAssistant As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents mnuConseilsIA As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents mnuPlanRevision As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents mnuAide As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents mnuSymboles As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents mnuJournal As System.Windows.Forms.ToolStripMenuItem
@@ -513,6 +560,7 @@ Partial Class FrmAccueil
     Friend WithEvents tsbTaches As System.Windows.Forms.ToolStripButton
     Friend WithEvents tsbBudget As System.Windows.Forms.ToolStripButton
     Friend WithEvents tsbContacts As System.Windows.Forms.ToolStripButton
+    Friend WithEvents tsbAssistant As System.Windows.Forms.ToolStripButton
     Friend tsbSep1 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents tsbActualiser As System.Windows.Forms.ToolStripButton
     Friend WithEvents stsEtat As System.Windows.Forms.StatusStrip
@@ -522,6 +570,7 @@ Partial Class FrmAccueil
     Friend WithEvents pnlContenu As System.Windows.Forms.Panel
     Friend WithEvents lblSalutation As System.Windows.Forms.Label
     Friend WithEvents lblSymboleDuJour As System.Windows.Forms.Label
+    Friend WithEvents cnsConseil As MonCampusISGE.CarteConseil
     Friend WithEvents crtMoyenne As MonCampusISGE.CarteIndicateur
     Friend WithEvents crtProchainCours As MonCampusISGE.CarteIndicateur
     Friend WithEvents crtARendre As MonCampusISGE.CarteIndicateur

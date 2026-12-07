@@ -20,9 +20,12 @@ Public Class FrmContact
         End If
     End Sub
 
-    ''' <summary>Comme l'application 5.1 du cours : seuls les chiffres sont acceptés au clavier.</summary>
-    Private Sub txtTelephone_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtTelephone.KeyPress
-        Saisie.ChiffresSeulement(sender, e)
+    ''' <summary>
+    ''' Le téléphone est une ZoneNumerique (Controles\ZoneNumerique.vb) : chiffres seulement, au clavier ET au collage.
+    ''' Ici on filtre aussi le nom et le prénom : pas de chiffres ni de symboles.
+    ''' </summary>
+    Private Sub Noms_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtNom.KeyPress, txtPrenom.KeyPress
+        Saisie.LettresSeulement(sender, e)
     End Sub
 
     Private Function FormulaireValide() As Boolean

@@ -21,7 +21,7 @@ Public Class FrmProfil
             u.Niveau = cboNiveau.Text
             u.BudgetMensuel = CInt(nudBudget.Value)
             UtilisateurRepository.Modifier(u)
-            MessageBox.Show("Profil enregistré.", "Mon profil", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Notification.Afficher(Me, "Profil enregistré.")
         Catch ex As Exception
             Journal.Signaler(ex, "Le profil n'a pas pu être enregistré.")
         End Try
@@ -47,7 +47,7 @@ Public Class FrmProfil
             UtilisateurRepository.ChangerMotDePasse(empreinte)
             u.MotDePasseHache = empreinte
             txtAncienMdp.Clear() : txtNouveauMdp.Clear() : txtConfirmation.Clear()
-            MessageBox.Show("Mot de passe modifié.", "Mon profil", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Notification.Afficher(Me, "Mot de passe modifié.")
         Catch ex As Exception
             Journal.Signaler(ex, "Le mot de passe n'a pas pu être modifié.")
         End Try

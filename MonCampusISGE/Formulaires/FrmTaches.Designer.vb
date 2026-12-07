@@ -64,6 +64,7 @@ Partial Class FrmTaches
         '
         Me.txtRecherche.Location = New System.Drawing.Point(380, 88)
         Me.txtRecherche.Size = New System.Drawing.Size(300, 25)
+        Me.txtRecherche.PlaceholderText = "Rechercher un titre…"
         Me.txtRecherche.Name = "txtRecherche"
         Me.txtRecherche.TabIndex = 1
         '

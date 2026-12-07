@@ -124,6 +124,7 @@ Public Class FrmEmploiDuTemps
             f.HeureInitiale = heure
             If f.ShowDialog(Me) = DialogResult.OK Then
                 Remplir()
+                Notification.Afficher(Me, If(coursAModifier Is Nothing, "Cours ajouté à l'emploi du temps.", "Cours modifié."))
                 Return True
             End If
         End Using
@@ -164,6 +165,7 @@ Public Class FrmEmploiDuTemps
         Try
             CoursRepository.Supprimer(c.Id)
             Remplir()
+            Notification.Afficher(Me, "Cours supprimé.", TypeNotification.Info)
         Catch ex As Exception
             Journal.Signaler(ex, "Le cours n'a pas pu être supprimé.")
         End Try

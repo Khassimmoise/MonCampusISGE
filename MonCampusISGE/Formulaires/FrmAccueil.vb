@@ -15,6 +15,13 @@ Public Class FrmAccueil
     <DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)>
     Public Property Deconnexion As Boolean
 
+    ''' <summary>Le tableau de bord fait défiler son propre panneau (pnlContenu) plutôt que toute la fenêtre.</summary>
+    Protected Overrides ReadOnly Property DefilerSiTropPetit As Boolean
+        Get
+            Return False
+        End Get
+    End Property
+
     Public Sub New()
         InitializeComponent()
         ' Ordre d'empilement pour l'amarrage (Dock) : le contrôle d'indice le plus grand est placé en premier.
@@ -65,6 +72,10 @@ Public Class FrmAccueil
         tsbBudget.Image = SymbolesAkan.CreerImage(SymboleAkan.BeseSaka, 24, couleur)
         tsbContacts.Image = SymbolesAkan.CreerImage(SymboleAkan.Nkonsonkonson, 24, couleur)
         tsbActualiser.Image = SymbolesAkan.CreerImage(SymboleAkan.Sankofa, 24, couleur)
+        tsbAssistant.Image = SymbolesAkan.CreerImage(SymboleAkan.Nsoromma, 24, Theme.Dore)
+        mnuAssistant.Image = SymbolesAkan.CreerImage(SymboleAkan.Nsoromma, 16, Theme.Dore)
+        mnuConseilsIA.Image = mnuAssistant.Image
+        mnuPlanRevision.Image = SymbolesAkan.CreerImage(SymboleAkan.Nkyinkyim, 16, Theme.Dore)
         mnuProfil.Image = SymbolesAkan.CreerImage(SymboleAkan.Akoma, 16, Theme.Rouge)
         mnuSauvegarder.Image = SymbolesAkan.CreerImage(SymboleAkan.Sankofa, 16, Theme.Vert)
         mnuMatieres.Image = SymbolesAkan.CreerImage(SymboleAkan.MateMasie, 16, Theme.Vert)
@@ -89,6 +100,11 @@ Public Class FrmAccueil
     Private Sub DisposerElements()
         Const MARGE As Integer = 20, ECART As Integer = 15
         Dim largeur As Integer = Math.Max(900, pnlContenu.ClientSize.Width) - 2 * MARGE
+        ' Ligne d'accueil : salutation à gauche, conseil de l'assistant IA à droite
+        Dim largeurSalut As Integer = CInt(largeur * 0.48)
+        lblSalutation.SetBounds(MARGE, 12, largeurSalut, 34)
+        lblSymboleDuJour.SetBounds(MARGE + 2, 46, largeurSalut, 22)
+        cnsConseil.SetBounds(MARGE + largeurSalut + ECART, 6, largeur - largeurSalut - ECART, 68)
         Dim largeurCarte As Integer = (largeur - 3 * ECART) \ 4
         Dim cartes As CarteIndicateur() = {crtMoyenne, crtProchainCours, crtARendre, crtBudget}
         For i As Integer = 0 To cartes.Length - 1
@@ -111,6 +127,7 @@ Public Class FrmAccueil
             AfficherProchainCours()
             AfficherTaches()
             AfficherBudget()
+            AfficherConseilsIA()
             lblDate.Text = Date.Now.ToString("dddd d MMMM yyyy  HH:mm", culture)
         Catch ex As Exception
             Journal.Signaler(ex, "Le tableau de bord n'a pas pu être mis à jour.")
@@ -210,6 +227,16 @@ Public Class FrmAccueil
         graDepenses.DefinirDonnees(parCategorie.Select(Function(kv) New ElementGraphique(kv.Key, CDbl(kv.Value))))
     End Sub
 
+    ''' <summary>Conseils de l'assistant IA (analyse locale, instantanée et hors ligne).</summary>
+    Private Sub AfficherConseilsIA()
+        Try
+            cnsConseil.DefinirConseils(Conseiller.Analyser(ContexteEtudiant.Charger()))
+        Catch ex As Exception
+            Journal.Ecrire(ex, "Conseils de l'assistant")
+            cnsConseil.DefinirConseils(Nothing)
+        End Try
+    End Sub
+
     ' ==================================================================
     '  Rappels des tâches (F4.5)
     ' ==================================================================
@@ -255,6 +282,7 @@ Public Class FrmAccueil
 
     Private Sub tmrHorloge_Tick(sender As Object, e As EventArgs) Handles tmrHorloge.Tick
         lblDate.Text = Date.Now.ToString("dddd d MMMM yyyy  HH:mm", culture)
+        cnsConseil.Suivant()          ' un nouveau conseil chaque minute
         Try
             AfficherProchainCours()
         Catch ex As Exception
@@ -319,6 +347,19 @@ Public Class FrmAccueil
 
     Private Sub Contacts_Click(sender As Object, e As EventArgs) Handles mnuContacts.Click, tsbContacts.Click
         OuvrirModule(New FrmContacts())
+    End Sub
+
+    ' --- Assistant IA ---
+    Private Sub Assistant_Click(sender As Object, e As EventArgs) Handles mnuAssistant.Click, tsbAssistant.Click, cnsConseil.OuvrirAssistant
+        OuvrirModule(New FrmAssistant())
+    End Sub
+
+    Private Sub mnuConseilsIA_Click(sender As Object, e As EventArgs) Handles mnuConseilsIA.Click
+        OuvrirModule(New FrmAssistant() With {.QuestionInitiale = "Mes conseils du jour"})
+    End Sub
+
+    Private Sub mnuPlanRevision_Click(sender As Object, e As EventArgs) Handles mnuPlanRevision.Click
+        OuvrirModule(New FrmAssistant() With {.QuestionInitiale = "Fais-moi un plan de révision"})
     End Sub
 
     Private Sub tsbActualiser_Click(sender As Object, e As EventArgs) Handles tsbActualiser.Click

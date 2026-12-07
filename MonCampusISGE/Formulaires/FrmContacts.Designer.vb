@@ -48,6 +48,7 @@ Partial Class FrmContacts
         '
         Me.txtRecherche.Location = New System.Drawing.Point(110, 88)
         Me.txtRecherche.Size = New System.Drawing.Size(360, 25)
+        Me.txtRecherche.PlaceholderText = "Nom, prénom ou téléphone…"
         Me.txtRecherche.Name = "txtRecherche"
         Me.txtRecherche.TabIndex = 0
         '

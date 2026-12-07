@@ -60,7 +60,10 @@ Public Class FrmContacts
     Private Sub OuvrirSaisie(c As Contact)
         Using f As New FrmContact()
             f.ContactAModifier = c
-            If f.ShowDialog(Me) = DialogResult.OK Then ChargerContacts()
+            If f.ShowDialog(Me) = DialogResult.OK Then
+                ChargerContacts()
+                Notification.Afficher(Me, If(c Is Nothing, "Contact ajouté.", "Contact modifié."))
+            End If
         End Using
     End Sub
 
@@ -90,6 +93,7 @@ Public Class FrmContacts
         Try
             ContactRepository.Supprimer(c.Id)
             ChargerContacts()
+            Notification.Afficher(Me, "Contact supprimé.", TypeNotification.Info)
         Catch ex As Exception
             Journal.Signaler(ex, "Le contact n'a pas pu être supprimé.")
         End Try
@@ -100,7 +104,7 @@ Public Class FrmContacts
         If dlgExporter.ShowDialog(Me) <> DialogResult.OK Then Return
         Try
             ExportCsv.Exporter(dlgExporter.FileName, "Nom;Prénom;Téléphone;E-mail;Filière", contacts.Cast(Of IExportableCsv)())
-            MessageBox.Show($"{contacts.Count} contact(s) exporté(s).", "Export CSV", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Notification.Afficher(Me, $"{contacts.Count} contact(s) exporté(s) vers {IO.Path.GetFileName(dlgExporter.FileName)}.")
         Catch ex As IO.IOException
             Journal.Signaler(ex, "Le fichier n'a pas pu être écrit. Est-il ouvert dans Excel ? Fermez-le puis réessayez.")
         Catch ex As Exception

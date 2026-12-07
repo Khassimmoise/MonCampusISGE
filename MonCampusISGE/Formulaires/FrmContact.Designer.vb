@@ -28,7 +28,7 @@ Partial Class FrmContact
         Me.lblPrenom = New System.Windows.Forms.Label()
         Me.txtPrenom = New System.Windows.Forms.TextBox()
         Me.lblTelephone = New System.Windows.Forms.Label()
-        Me.txtTelephone = New System.Windows.Forms.TextBox()
+        Me.txtTelephone = New MonCampusISGE.ZoneNumerique()
         Me.lblEmail = New System.Windows.Forms.Label()
         Me.txtEmail = New System.Windows.Forms.TextBox()
         Me.lblFiliere = New System.Windows.Forms.Label()
@@ -79,6 +79,9 @@ Partial Class FrmContact
         Me.txtTelephone.Location = New System.Drawing.Point(160, 169)
         Me.txtTelephone.Size = New System.Drawing.Size(140, 25)
         Me.txtTelephone.MaxLength = 8
+        Me.txtTelephone.Maximum = New Decimal(New Integer() {99999999, 0, 0, 0})
+        Me.txtTelephone.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.txtTelephone.PlaceholderText = "8 chiffres"
         Me.txtTelephone.Name = "txtTelephone"
         Me.txtTelephone.TabIndex = 2
         '
@@ -93,6 +96,7 @@ Partial Class FrmContact
         '
         Me.txtEmail.Location = New System.Drawing.Point(160, 207)
         Me.txtEmail.Size = New System.Drawing.Size(300, 25)
+        Me.txtEmail.PlaceholderText = "facultatif - nom@exemple.bf"
         Me.txtEmail.Name = "txtEmail"
         Me.txtEmail.TabIndex = 3
         '
@@ -173,7 +177,7 @@ Partial Class FrmContact
     Friend WithEvents lblPrenom As System.Windows.Forms.Label
     Friend WithEvents txtPrenom As System.Windows.Forms.TextBox
     Friend WithEvents lblTelephone As System.Windows.Forms.Label
-    Friend WithEvents txtTelephone As System.Windows.Forms.TextBox
+    Friend WithEvents txtTelephone As MonCampusISGE.ZoneNumerique
     Friend WithEvents lblEmail As System.Windows.Forms.Label
     Friend WithEvents txtEmail As System.Windows.Forms.TextBox
     Friend WithEvents lblFiliere As System.Windows.Forms.Label

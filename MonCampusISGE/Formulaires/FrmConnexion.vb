@@ -8,6 +8,13 @@ Public Class FrmConnexion
     Private Const NB_ESSAIS_MAX As Integer = 3
     Private tentatives As Integer = 0
 
+    ''' <summary>L'écran de connexion garde sa taille (les autres fenêtres de saisie sont agrandissables).</summary>
+    Protected Overrides ReadOnly Property PermettreAgrandissement As Boolean
+        Get
+            Return False
+        End Get
+    End Property
+
     Private Sub FrmConnexion_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         picLogo.Image = SymbolesAkan.CreerImage(SymboleAkan.Adinkrahene, 200, Theme.Dore)
         lblDemo.Text = $"Démonstration : {DonneesDemo.IDENTIFIANT_DEMO} / {DonneesDemo.MOT_DE_PASSE_DEMO}"

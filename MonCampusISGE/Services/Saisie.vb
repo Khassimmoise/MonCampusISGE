@@ -32,6 +32,34 @@ Public Module Saisie
         End If
     End Sub
 
+    ''' <summary>Pour les noms et prénoms : lettres (accentuées comprises), espace, trait d'union et apostrophe.</summary>
+    Public Sub LettresSeulement(sender As Object, e As KeyPressEventArgs)
+        Dim c As Char = e.KeyChar
+        If Char.IsControl(c) OrElse Char.IsLetter(c) OrElse c = " "c OrElse c = "-"c OrElse c = "'"c OrElse c = ChrW(8217) Then Return
+        e.Handled = True
+    End Sub
+
+    ''' <summary>Pour l'identifiant : pas d'espace.</summary>
+    Public Sub SansEspace(sender As Object, e As KeyPressEventArgs)
+        If Char.IsWhiteSpace(e.KeyChar) Then e.Handled = True
+    End Sub
+
+    ''' <summary>
+    ''' Pour les NumericUpDown : par défaut ils laissent taper des lettres (refusées seulement à la sortie du champ).
+    ''' Ici, on bloque dès la frappe : chiffres, virgule si DecimalPlaces > 0, signe moins si Minimum &lt; 0.
+    ''' Branché automatiquement sur tous les NumericUpDown par Theme.Appliquer.
+    ''' </summary>
+    Public Sub FiltrerNumericUpDown(sender As Object, e As KeyPressEventArgs)
+        Dim nud As NumericUpDown = TryCast(sender, NumericUpDown)
+        If nud Is Nothing OrElse Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then Return
+        If (e.KeyChar = ","c OrElse e.KeyChar = "."c) AndAlso nud.DecimalPlaces > 0 Then
+            e.KeyChar = ","c
+            Return
+        End If
+        If e.KeyChar = "-"c AndAlso nud.Minimum < 0 Then Return
+        e.Handled = True
+    End Sub
+
     ''' <summary>Demande une confirmation Oui / Non.</summary>
     Public Function Confirmer(message As String) As Boolean
         Return MessageBox.Show(message, "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question,

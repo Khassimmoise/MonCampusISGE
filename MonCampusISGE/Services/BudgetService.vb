@@ -59,7 +59,25 @@ Public Module BudgetService
             ToList()
     End Function
 
-    ''' <summary>Bonus F5.7 : dépense moyenne par jour et projection en fin de mois.</summary>
+    ''' <summary>Catégorie des dépenses fixes, payées une fois par mois (le loyer).</summary>
+    Public Const CATEGORIE_FIXE As String = "Logement"
+
+    ''' <summary>
+    ''' Bonus F5.7, version améliorée : les dépenses fixes payées une seule fois par mois (catégorie Logement : le loyer)
+    ''' ne sont pas multipliées par le nombre de jours ; seules les dépenses courantes le sont.
+    ''' Exemple : 15 000 de loyer + 30 000 de dépenses courantes au 7 du mois →
+    ''' 15 000 + 30 000 ÷ 7 × 31 = 147 857 FCFA (au lieu de 199 286 avec le calcul naïf).
+    ''' </summary>
+    Public Function Projection(operations As IEnumerable(Of Operation), mois As Date, aujourdhui As Date) As (MoyenneJour As Decimal, FinDeMois As Decimal)
+        Dim depenses = operations.OfType(Of Depense)().ToList()
+        Dim fixes As Decimal = depenses.Where(Function(d) d.Categorie = CATEGORIE_FIXE).Sum(Function(d) d.Montant)
+        Dim courantes As Decimal = depenses.Sum(Function(d) d.Montant) - fixes
+        Dim p = Projection(courantes, mois, aujourdhui)
+        If p.MoyenneJour = 0 AndAlso courantes = 0 AndAlso fixes = 0 Then Return p
+        Return (p.MoyenneJour, fixes + p.FinDeMois)
+    End Function
+
+    ''' <summary>Dépense moyenne par jour et projection linéaire en fin de mois.</summary>
     Public Function Projection(depensesDuMois As Decimal, mois As Date, aujourdhui As Date) As (MoyenneJour As Decimal, FinDeMois As Decimal)
         Dim nbJoursMois As Integer = Date.DaysInMonth(mois.Year, mois.Month)
         Dim joursEcoules As Integer

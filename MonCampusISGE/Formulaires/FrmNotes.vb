@@ -139,6 +139,7 @@ Public Class FrmNotes
             If n Is Nothing OrElse ExamenEnDouble(n, 0) Then Return
             NoteRepository.Ajouter(n)
             ApresModification()
+            Notification.Afficher(Me, $"Note {n.Valeur:0.##}/20 ajoutée en {MatiereCourante.Libelle}.")
         Catch ex As Exception
             Journal.Signaler(ex, "La note n'a pas pu être ajoutée.")
         End Try
@@ -153,6 +154,7 @@ Public Class FrmNotes
             If ExamenEnDouble(n, n.Id) Then Return
             NoteRepository.Modifier(n)
             ApresModification()
+            Notification.Afficher(Me, "Note modifiée.")
         Catch ex As Exception
             Journal.Signaler(ex, "La note n'a pas pu être modifiée.")
         End Try
@@ -164,6 +166,7 @@ Public Class FrmNotes
         Try
             NoteRepository.Supprimer(noteSelectionnee.Id)
             ApresModification()
+            Notification.Afficher(Me, "Note supprimée.", TypeNotification.Info)
         Catch ex As Exception
             Journal.Signaler(ex, "La note n'a pas pu être supprimée.")
         End Try

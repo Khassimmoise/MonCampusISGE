@@ -31,7 +31,7 @@ Partial Class FrmNotes
         Me.rdoExamen = New System.Windows.Forms.RadioButton()
         Me.lblTypeNote = New System.Windows.Forms.Label()
         Me.lblValeur = New System.Windows.Forms.Label()
-        Me.txtValeur = New System.Windows.Forms.TextBox()
+        Me.txtValeur = New MonCampusISGE.ZoneNumerique()
         Me.lblDateNote = New System.Windows.Forms.Label()
         Me.dtpDateNote = New System.Windows.Forms.DateTimePicker()
         Me.lblCommentaire = New System.Windows.Forms.Label()
@@ -150,6 +150,9 @@ Partial Class FrmNotes
         '
         Me.txtValeur.Location = New System.Drawing.Point(130, 67)
         Me.txtValeur.Size = New System.Drawing.Size(90, 25)
+        Me.txtValeur.Decimales = 2
+        Me.txtValeur.Maximum = New Decimal(New Integer() {20, 0, 0, 0})
+        Me.txtValeur.PlaceholderText = "0 à 20"
         Me.txtValeur.Name = "txtValeur"
         Me.txtValeur.TabIndex = 5
         '
@@ -371,7 +374,7 @@ Partial Class FrmNotes
     Friend WithEvents rdoExamen As System.Windows.Forms.RadioButton
     Friend WithEvents lblTypeNote As System.Windows.Forms.Label
     Friend WithEvents lblValeur As System.Windows.Forms.Label
-    Friend WithEvents txtValeur As System.Windows.Forms.TextBox
+    Friend WithEvents txtValeur As MonCampusISGE.ZoneNumerique
     Friend WithEvents lblDateNote As System.Windows.Forms.Label
     Friend WithEvents dtpDateNote As System.Windows.Forms.DateTimePicker
     Friend WithEvents lblCommentaire As System.Windows.Forms.Label
